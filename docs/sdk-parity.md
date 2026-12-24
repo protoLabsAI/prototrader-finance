@@ -56,7 +56,7 @@ See `docs/reference/plugin-registry-api.md` and `plugin-sdk-api.md` in the host.
 | `schedule_recurring` | ⛔ | Tempting for a daily equity snapshot, but equity is recorded on the events that actually change it (a fill) plus each lifecycle warm. A timer would mostly record the same number and pin a background job for it. |
 | `start_goal_loop` / `react_on` | ⛔ | This is a research surface an operator drives, not an autonomous trading loop. An OODA loop here would be a loop whose actions are gated behind human approval on every order (by default) — i.e. not a loop. |
 | `spawn_background` | ⛔ | Nothing runs long enough to need it. The slowest call is a factor study (~1s on cached data). |
-| `supervise`, `Knobs`, `DecisionLog` | ⛔ | All three serve a background *engine* — a watchdog, a live-tunable control surface, an audit trail of autonomous decisions. There is no engine: the paper broker only acts on an explicit, human-approved order, and it has its own append-only ledger. |
+| `supervise`, `Knobs`, `DecisionLog` | ⛔ | All three serve a background *engine* — a watchdog, a live-tunable control surface, an audit trail of autonomous decisions. There is no engine: the paper broker only acts on an explicit, human-approved order (the default; `require_approval: false` skips that step), and it has its own append-only ledger. |
 | `gateway_client` | ⛔ | No direct model calls; the subagents go through core. |
 | `config()` | ⛔ | `registry.config` already delivers the resolved section at register time. |
 
