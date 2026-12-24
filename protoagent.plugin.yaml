@@ -8,8 +8,9 @@ description: >-
   **desk** (market-analyst, quant, risk-manager), the quant-desk /
   investment-committee **workflows**, finance **skills**, a Quant Desk dashboard
   **console view** (ADR 0026), and **config / secrets / settings** (ADR 0019).
-  Research-primary; the paper broker is OFF until a mandate exists and every order
-  is HITL-gated + kill-switchable — distribution never relaxes that.
+  Research-primary; the paper broker is OFF until a mandate exists and has a
+  kill-switch. Each order needs your approval unless the mandate sets
+  require_approval: false.
 
 # Author default: OFF. Operators opt in (plugins.enabled) after reviewing — this
 # plugin adds a file-writing paper broker (gated) and reaches market-data hosts.
@@ -84,7 +85,7 @@ config:
 secrets: [market_data_api_key]
 settings:
   - { key: default_benchmark, label: "Default benchmark", type: string, description: "Buy-and-hold benchmark for the dashboard + backtests (e.g. SPY, QQQ)." }
-  - { key: market_data_api_key, label: "Market-data API key (optional)", type: secret, description: "Optional premium data-provider key; blank uses the keyless yfinance/ccxt path." }
+  - { key: market_data_api_key, label: "Market-data API key (not used yet)", type: secret, description: "Nothing reads this key yet. Leave it blank; data comes from the keyless yfinance/ccxt path." }
   - { key: broker_mandate_path, label: "Broker mandate path", type: string, description: "Paper-broker mandate file. Blank uses broker_mandate.yaml inside the plugin's own store — the Ledger tab shows the exact path. The broker stays OFF until this file exists and sets enabled: true." }
 
 # Console view (ADR 0026) — a left-rail icon opening the Quant Desk dashboard

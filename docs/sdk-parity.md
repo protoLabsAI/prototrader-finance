@@ -54,7 +54,7 @@ See `docs/reference/plugin-registry-api.md` and `plugin-sdk-api.md` in the host.
 | `run_subagent` | ⛔ | The desk subagents are *registered*, and the lead delegates through `task()`. Calling `run_subagent` from a tool would bypass the tool fences the desk's allowlists exist to enforce. |
 | `complete` | ⛔ | No one-shot classification step; every judgement here is arithmetic, and arithmetic that a model does instead is arithmetic done worse. |
 | `schedule_recurring` | ⛔ | Tempting for a daily equity snapshot, but equity is recorded on the events that actually change it (a fill) plus each lifecycle warm. A timer would mostly record the same number and pin a background job for it. |
-| `start_goal_loop` / `react_on` | ⛔ | This is a research surface an operator drives, not an autonomous trading loop. An OODA loop here would be a loop whose actions are gated behind human approval on every order — i.e. not a loop. |
+| `start_goal_loop` / `react_on` | ⛔ | This is a research surface an operator drives, not an autonomous trading loop. An OODA loop here would be a loop whose actions are gated behind human approval on every order (by default) — i.e. not a loop. |
 | `spawn_background` | ⛔ | Nothing runs long enough to need it. The slowest call is a factor study (~1s on cached data). |
 | `supervise`, `Knobs`, `DecisionLog` | ⛔ | All three serve a background *engine* — a watchdog, a live-tunable control surface, an audit trail of autonomous decisions. There is no engine: the paper broker only acts on an explicit, human-approved order, and it has its own append-only ledger. |
 | `gateway_client` | ⛔ | No direct model calls; the subagents go through core. |
@@ -66,7 +66,7 @@ Distribution never relaxes it. The paper broker is OFF until a mandate file exis
 and sets `enabled: true`; the kill-switch is honoured in **both** the plugin store
 and the host config dir (an operator reaching for it is having a bad day, and a
 halt file in the "wrong" directory must fail safe); every order takes human
-approval; `mode: live` is not implemented and refuses.
+approval unless the mandate sets `require_approval: false`; `mode: live` is not implemented and refuses.
 
 The dashboard participates in that: with no mandate present it renders the
 limit values muted and labelled *not in force*, because showing `$5,000 max order`

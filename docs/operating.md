@@ -61,7 +61,7 @@ Nothing trades until you do this, on purpose. Even armed, it is paper only —
    | `max_position_pct` | Max % of equity in one symbol |
    | `max_gross_exposure_pct` | Max total invested as % of equity (100 = no leverage) |
    | `daily_order_cap` | Max orders per calendar day |
-   | `require_approval` | Per-order human approval. Keep it true |
+   | `require_approval` | Per-order human approval, default `true`. `false` lets the agent fill paper orders without asking. Keep it true |
 
 4. **Check the Ledger.** The banner flips to "Paper broker ARMED". Until a mandate
    file exists, the limit values shown there are dataclass defaults and are labelled
@@ -69,6 +69,7 @@ Nothing trades until you do this, on purpose. Even armed, it is paper only —
 
 Every order then runs: mandate → kill-switch → limit checks → **human approval**
 (the turn pauses until you type APPROVE) → simulated fill → append-only audit ledger.
+With `require_approval: false` the approval step is skipped.
 
 ## The kill-switch
 

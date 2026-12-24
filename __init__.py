@@ -16,8 +16,8 @@ ONE plugin, every protoAgent contribution type:
 
 Consolidates protoTrader's six finance plugins + two global workflows into one
 self-contained, git-URL-installable bundle. Research-primary; the paper broker is
-OFF until a mandate exists and every order is HITL-gated — distribution never
-relaxes that safety model (in-process plugins run with full agent authority).
+OFF until a mandate exists; orders are HITL-gated unless the mandate sets
+`require_approval: false` (in-process plugins run with full agent authority).
 """
 
 from __future__ import annotations
