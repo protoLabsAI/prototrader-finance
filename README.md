@@ -6,10 +6,10 @@ protoAgent into a quant desk: market data, strategy backtesting, factor /alpha
 evaluation, behavioral diagnostics, and gated paper execution — plus a **Quant
 Desk dashboard** in the console.
 
-Research-primary. The paper broker is **OFF until a mandate exists**, every order
-is HITL-gated, and a kill-switch halts it instantly — distribution never relaxes
-that. `mode: live` is deliberately not implemented (this plugin cannot move real
-money).
+Research-primary. The paper broker is **OFF until a mandate exists**, and a
+kill-switch halts it instantly. Each order waits for your approval unless you set
+`require_approval: false` in the mandate. `mode: live` is deliberately not
+implemented (this plugin cannot move real money).
 
 > This is the **standalone, installable** form of protoTrader's finance layer. It
 > demonstrates *every* protoAgent contribution type in a single repo (the
@@ -42,7 +42,7 @@ python scripts/preview.py     # http://127.0.0.1:7899/plugins/prototrader-financ
 | **Goal verifiers** (5) | `portfolio_return` · `max_drawdown` · `trading_halted` · `data_is_stale` · `factor_alive` |
 | **Events** | 7 topics (`backtest_completed`, `order_filled`, `drawdown_breach`, …) other plugins can subscribe to |
 | **A2A card skills** | `quant-backtest` (typed output schema) · `market-read` |
-| **Config/secrets/settings** | default benchmark · optional market-data key · broker-mandate path (ADR 0019) |
+| **Config/secrets/settings** | default benchmark · market-data key (not used yet) · broker-mandate path (ADR 0019) |
 
 **Docs:** [reference.md](./docs/reference.md) (tools, event payloads, verifier
 args, settings, routes) · [operating.md](./docs/operating.md) (arming the broker,
@@ -119,8 +119,8 @@ python -m server plugin install https://github.com/protoLabsAI/prototrader-finan
 python -m server plugin install-deps prototrader-finance
 
 # 3. Enable it — this is the trust decision — and restart.
-#    Add `prototrader-finance` to plugins.enabled, or:
-python -m server plugin enable prototrader-finance
+#    Add it to your config:  plugins: { enabled: [prototrader-finance] }
+#    Or turn it on in the console under Settings → Plugins.
 ```
 
 Or from the console: **Settings → Plugins → paste the URL → review → install → enable**.
@@ -139,6 +139,8 @@ code, use an MCP server instead — sandboxed, out-of-process.)
   the plugin store and the host config dir — a halt file in the "wrong" place
   must still stop trading) → per-order human
   approval → simulated fill → audit log.
+- **Approval can be turned off.** `require_approval: false` in the mandate lets
+  the agent fill paper orders without asking. The default is `true`.
 - **Paper only.** No live trading path exists.
 
 Step-by-step: [docs/operating.md](./docs/operating.md#arming-the-paper-broker).
@@ -156,13 +158,13 @@ The suite is **host-free**: `requirements-dev.txt` carries no provider SDKs, and
 asserts that `import graph` fails, so the claim can't silently rot.
 
 It uses protoAgent's own harness — `tests/_plugin_testkit.py` is
-`graph/plugins/testkit.py` vendored verbatim, exactly as the scaffolder does — so
+`src/graph/plugins/testkit.py` vendored verbatim, exactly as the scaffolder does — so
 the plugin loads as the same synthetic package the host builds and `register()` is
 driven through a `FakeRegistry` that is parity-tested against the real one. Refresh
 it with:
 
 ```bash
-cp ~/dev/protoAgent/graph/plugins/testkit.py tests/_plugin_testkit.py
+cp <protoAgent checkout>/src/graph/plugins/testkit.py tests/_plugin_testkit.py
 ```
 
 `tests/test_docs.py` checks this README and `docs/reference.md` against what

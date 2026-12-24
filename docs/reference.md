@@ -33,7 +33,7 @@ Bound to the agent when the plugin is enabled. All return formatted text.
 
 | Tool | Arguments | Returns |
 |---|---|---|
-| `broker_place_order` | `symbol`, `side`, `qty`, `order_type` | Refuses unless a mandate is armed; otherwise pauses for human approval, then a simulated fill |
+| `broker_place_order` | `symbol`, `side`, `qty`, `order_type` | Refuses unless a mandate is armed; otherwise pauses for human approval (unless the mandate sets `require_approval: false`), then a simulated fill |
 | `broker_orders` | — | Recent orders from the audit ledger |
 | `broker_account` | — | Cash, positions marked to market, exposure, and the gate/kill-switch state |
 
@@ -88,7 +88,7 @@ Console → **Settings → protoTrader Finance**. Section `prototrader_finance`.
 | Key | Type | Default | What |
 |---|---|---|---|
 | `default_benchmark` | string | `SPY` | Benchmark for the dashboard and backtests |
-| `market_data_api_key` | secret | — | Optional premium provider key; blank uses the keyless path |
+| `market_data_api_key` | secret | — | Not used yet: nothing reads it. Data comes from the keyless path |
 | `broker_mandate_path` | string | — | Mandate file. Blank uses the plugin's own store — the Ledger tab shows the exact path |
 
 Routers read these through `live_config()`, so an edit takes effect without a restart.
